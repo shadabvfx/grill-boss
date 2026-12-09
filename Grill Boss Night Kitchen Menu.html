@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grill Boss — Night Kitchen | Online Menu & WhatsApp Order</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter for clean UI & Oswald for bold Night Kitchen branding -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Oswald', 'sans-serif'],
+          },
+          colors: {
+            night: {
+              950: '#0b0b0d',
+              900: '#131317',
+              800: '#1c1c22',
+              700: '#27272f',
+            },
+            gold: {
+              400: '#fcd34d',
+              500: '#f5b82e',
+              600: '#d99b16',
+            },
+            brandRed: '#dc2626',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Hide scrollbar for clean horizontal category pills on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-night-950 dark:text-zinc-100 font-sans antialiased selection:bg-gold-500 selection:text-night-950 pb-28 transition-colors duration-200">
+
+  <!-- ==================== TOP BRAND HEADER ==================== -->
+  <header class="relative overflow-hidden bg-gradient-to-b from-amber-50/80 via-white to-zinc-50 dark:from-night-900 dark:via-night-950 dark:to-night-950 border-b border-zinc-200 dark:border-zinc-800/80 transition-colors duration-200">
+    <!-- Subtle warm radial glow matching the printed menu vibe -->
+    <div class="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-64 bg-gold-500/20 dark:bg-gold-500/15 blur-3xl rounded-full"></div>
+
+    <div class="max-w-3xl mx-auto px-3.5 sm:px-4 pt-4 pb-4 relative z-10">
+      <!-- Top Row: Compact Brand Identity + Theme Toggle & Non-Wrapping Call Button -->
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand Logo + Title -->
+        <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+          <!-- Custom High-Detail SVG Recreation of the Official Grill-Boss Logo -->
+          <div class="w-11 h-11 sm:w-16 sm:h-16 shrink-0 rounded-xl sm:rounded-2xl bg-black p-0.5 shadow-lg shadow-black/30 dark:shadow-black/70 flex items-center justify-center border border-gold-500/50 dark:border-gold-500/40 overflow-hidden">
+            <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Grill-Boss Official Logo">
+              <defs>
+                <!-- Metallic Gold Gradient -->
+                <linearGradient id="gbGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FEF08A"/>
+                  <stop offset="35%" stop-color="#D4AF37"/>
+                  <stop offset="70%" stop-color="#8A611C"/>
+                  <stop offset="100%" stop-color="#FDE047"/>
+                </linearGradient>
+                <!-- Metallic Silver Gradient for Chef Hat -->
+                <linearGradient id="gbSilver" x1="15%" y1="0%" x2="85%" y2="100%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="38%" stop-color="#CBD5E1"/>
+                  <stop offset="72%" stop-color="#64748B"/>
+                  <stop offset="100%" stop-color="#E2E8F0"/>
+                </linearGradient>
+                <!-- Deep Glossy Crimson Outline & Wattle -->
+                <linearGradient id="gbRed" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#DC2626"/>
+                  <stop offset="100%" stop-color="#7F1D1D"/>
+                </linearGradient>
+                <!-- Soft 3D White Feather Shading -->
+                <radialGradient id="gbWhite" cx="45%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="75%" stop-color="#F1F5F9"/>
+                  <stop offset="100%" stop-color="#CBD5E1"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Metallic Gold Arch Backdrop (Left & Right Flanks) -->
+              <path d="M10 92 C12 62 22 44 36 35 L33 48 C24 57 20 71 21 89 Z" fill="url(#gbGold)" stroke="#5C3D0E" stroke-width="1"/>
+              <path d="M110 92 C108 62 98 44 84 35 L87 48 C96 57 100 71 99 89 Z" fill="url(#gbGold)" stroke="#5C3D0E" stroke-width="1"/>
+
+              <!-- Rooster Body, Left Wing & Raised Right Tail/Wing -->
+              <path
+                d="M32 95 C30 88 26 85 18 82 C24 77 30 76 34 73 C31 62 34 48 44 40 C52 34 67 34 74 42 C82 51 82 65 81 74 C86 68 92 58 97 52 C99 61 95 68 92 73 C99 72 103 75 103 80 C98 83 94 86 92 95 Z"
+                fill="url(#gbWhite)"
+                stroke="url(#gbRed)"
+                stroke-width="3.2"
+                stroke-linejoin="round"
+              />
+              <!-- Red Accent Inside Raised Right Wing -->
+              <path d="M84 74 C88 67 93 59 96 55 C96 62 92 69 88 74 Z" fill="url(#gbRed)"/>
+
+              <!-- Metallic Silver Puffy Chef Hat -->
+              <path
+                d="M40 31 C28 31 24 19 32 13 C38 8 46 10 50 11 C55 4 70 4 75 12 C84 11 91 17 88 26 C85 32 78 34 74 33 Z"
+                fill="url(#gbSilver)"
+                stroke="url(#gbRed)"
+                stroke-width="3"
+                stroke-linejoin="round"
+              />
+              <!-- Chef Hat Band -->
+              <path
+                d="M41 31 Q57 27 74 32 L73 41 Q57 36 42 40 Z"
+                fill="url(#gbSilver)"
+                stroke="url(#gbRed)"
+                stroke-width="2.4"
+                stroke-linejoin="round"
+              />
+
+              <!-- Expressive Eyes -->
+              <ellipse cx="45" cy="52" rx="4.8" ry="6.2" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.6"/>
+              <ellipse cx="46" cy="53" rx="2.7" ry="3.8" fill="#991B1B"/>
+              <circle cx="45" cy="51.2" r="1.1" fill="#FFFFFF"/>
+
+              <ellipse cx="62" cy="52" rx="5.2" ry="6.6" fill="#FFFFFF" stroke="#991B1B" stroke-width="1.6"/>
+              <ellipse cx="63.2" cy="53" rx="3" ry="4.1" fill="#991B1B"/>
+              <circle cx="62" cy="51.2" r="1.2" fill="#FFFFFF"/>
+
+              <!-- Red Wattle Under Beak -->
+              <path
+                d="M44 73 C40 77 41 84 47 84 C50 84 51 82 52 80 C53 84 57 86 61 83 C64 80 63 74 58 71 Z"
+                fill="url(#gbRed)"
+                stroke="#7F1D1D"
+                stroke-width="1.4"
+              />
+
+              <!-- Smiling Golden Beak & Open Mouth -->
+              <path d="M40 61 Q51 54 61 63 L55 75 Q48 77 44 68 Z" fill="#450A0A" stroke="#7F1D1D" stroke-width="1.5"/>
+              <!-- Red Tongue -->
+              <path d="M47 69 Q52 65 56 69 Q52 75 47 72 Z" fill="#EF4444"/>
+              <!-- Upper Gold Beak -->
+              <path
+                d="M36 62 C41 53 51 52 60 61 C54 64 44 63 36 62 Z"
+                fill="url(#gbGold)"
+                stroke="#7F1D1D"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+
+              <!-- Official "Grill-Boss" Gold & Red Outlined Lettering -->
+              <text
+                x="60"
+                y="111"
+                text-anchor="middle"
+                font-family="Oswald, Impact, sans-serif"
+                font-weight="700"
+                font-size="22.5"
+                letter-spacing="0.4"
+                fill="url(#gbGold)"
+                stroke="#991B1B"
+                stroke-width="4.2"
+                paint-order="stroke"
+              >Grill-Boss</text>
+            </svg>
+          </div>
+
+          <div class="min-w-0">
+            <h1 class="font-display text-xl sm:text-4xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-amber-600 to-yellow-600 dark:from-yellow-100 dark:via-gold-400 dark:to-gold-500 leading-none whitespace-nowrap">
+              GRILL BOSS
+            </h1>
+            <div class="flex items-center gap-1.5 mt-1">
+              <span class="h-px w-2.5 sm:w-3 bg-amber-600/60 dark:bg-gold-500/70 shrink-0"></span>
+              <p class="text-[9px] sm:text-xs font-semibold tracking-[0.16em] text-amber-700 dark:text-gold-400 uppercase whitespace-nowrap">Night Kitchen</p>
+              <span class="h-px w-2.5 sm:w-3 bg-amber-600/60 dark:bg-gold-500/70 shrink-0"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Controls: Quick Theme Toggle + Call Badge -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Compact Dark / Light Mode Toggle Button -->
+          <button
+            id="themeToggleBtn"
+            type="button"
+            aria-label="Toggle light and dark mode"
+            title="Switch Light / Dark Mode"
+            class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-white hover:bg-zinc-100 dark:bg-night-800/95 dark:hover:bg-night-700 border border-zinc-200 dark:border-zinc-700/80 text-amber-600 dark:text-gold-400 flex items-center justify-center shadow-sm transition active:scale-95 shrink-0"
+          >
+            <!-- Sun Icon (shown in Dark Mode to switch to Light) -->
+            <svg id="sunIcon" class="hidden w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="5"></circle>
+              <line x1="12" y1="1" x2="12" y2="3"></line>
+              <line x1="12" y1="21" x2="12" y2="23"></line>
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+              <line x1="1" y1="12" x2="3" y2="12"></line>
+              <line x1="21" y1="12" x2="23" y2="12"></line>
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <!-- Moon Icon (shown in Light Mode to switch to Dark) -->
+            <svg id="moonIcon" class="w-4 h-4 sm:w-5 sm:h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <!-- Quick Call Badge (Never Wraps) -->
+          <a
+            id="headerCallLink"
+            href="tel:+919644428886"
+            class="shrink-0 flex items-center gap-1.5 sm:gap-2 bg-white hover:bg-zinc-100 dark:bg-night-800/95 dark:hover:bg-night-700 border border-amber-500/40 dark:border-gold-500/30 px-2 sm:px-3.5 py-1.5 sm:py-2 rounded-xl shadow-sm transition active:scale-95"
+          >
+            <span class="w-6 h-6 sm:w-7 sm:h-7 rounded-lg bg-amber-500/15 dark:bg-gold-500/15 text-amber-600 dark:text-gold-400 flex items-center justify-center shrink-0">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </span>
+            <div class="text-left leading-tight">
+              <span class="block text-[8px] sm:text-[9px] uppercase tracking-wider text-zinc-500 dark:text-zinc-400 font-semibold whitespace-nowrap">Order Now</span>
+              <span class="block text-[11px] sm:text-sm font-extrabold text-amber-700 dark:text-gold-400 whitespace-nowrap">96444 28886</span>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Mobile-First Info Card: Full-width stacked rows on mobile (zero truncation), 2 columns on desktop -->
+      <div class="mt-3.5 grid grid-cols-1 sm:grid-cols-2 gap-2">
+        <!-- Business Hours Row -->
+        <div class="flex items-center justify-between gap-2 bg-white dark:bg-night-800/80 border border-zinc-200 dark:border-zinc-800 rounded-xl px-3 py-2.5 shadow-sm dark:shadow-none">
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="w-7 h-7 rounded-lg bg-amber-500/15 dark:bg-gold-500/15 text-amber-600 dark:text-gold-400 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </span>
+            <span class="text-xs font-medium text-zinc-600 dark:text-zinc-400 whitespace-nowrap">Open Hours</span>
+          </div>
+          <span class="text-xs sm:text-sm font-extrabold text-zinc-900 dark:text-zinc-100 whitespace-nowrap">7:00 PM – 5:00 AM</span>
+        </div>
+
+        <!-- Delivery Row -->
+        <div class="flex items-center justify-between gap-2 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25 rounded-xl px-3 py-2.5">
+          <div class="flex items-center gap-2 shrink-0">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500/15 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M5 17H3a1 1 0 0 1-1-1v-4a2 2 0 0 1 2-2h9l3 3h3a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1h-2"></path>
+                <circle cx="7.5" cy="17.5" r="2.5"></circle>
+                <circle cx="17.5" cy="17.5" r="2.5"></circle>
+              </svg>
+            </span>
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-400 whitespace-nowrap">FREE DELIVERY</span>
+          </div>
+          <span class="text-[11px] font-semibold text-emerald-800 dark:text-emerald-200 bg-emerald-500/15 border border-emerald-500/25 px-2 py-0.5 rounded-md whitespace-nowrap">
+            Home Delivery Only
+          </span>
+        </div>
+      </div>
+
+      <!-- Featured Hero Banner (Inspired by the Burger, Fries & Twister combo photo on the menu) -->
+      <div class="mt-3.5 relative rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-900 shadow-sm">
+        <img
+          src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1000&q=80"
+          onerror="this.onerror=null;this.src='https://placehold.co/900x300/1c1c22/f5b82e?text=Grill+Boss+Night+Kitchen';"
+          alt="Grill Boss Burgers, Fries and Rolls"
+          class="w-full h-32 sm:h-40 object-cover opacity-80"
+        />
+        <div class="absolute inset-0 bg-gradient-to-r from-black/85 via-black/55 to-transparent flex flex-col justify-center px-4 sm:px-5">
+          <span class="inline-block w-fit text-[10px] font-extrabold uppercase tracking-wider bg-gold-500 text-night-950 px-2 py-0.5 rounded-md mb-1.5">
+            Late Night Cravings
+          </span>
+          <h2 class="font-display text-lg sm:text-2xl font-bold text-white leading-tight">
+            Hot Pizzas, Burgers &amp; Rolls
+          </h2>
+          <p class="text-[11px] sm:text-xs text-zinc-200 mt-0.5">
+            Freshly grilled &amp; delivered free to your doorstep.
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== STICKY SEARCH, DIET FILTER & CATEGORY TABS ==================== -->
+  <div class="sticky top-0 z-30 bg-white/95 dark:bg-night-950/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/80 shadow-sm dark:shadow-lg dark:shadow-black/40 transition-colors duration-200">
+    <div class="max-w-3xl mx-auto px-3.5 sm:px-4 py-3 space-y-2.5">
+      <!-- Search Bar + Veg/Non-Veg Segmented Filter -->
+      <div class="flex flex-col sm:flex-row sm:items-center gap-2">
+        <!-- Search Input -->
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-zinc-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search pizza, burger, roll, mojito..."
+            class="w-full bg-zinc-100 dark:bg-night-800 border border-zinc-300 dark:border-zinc-700/80 focus:border-gold-500 rounded-xl pl-10 pr-9 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-500 dark:placeholder-zinc-400 outline-none transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-6 h-6 rounded-lg text-zinc-400 hover:text-zinc-700 dark:hover:text-white flex items-center justify-center transition"
+            aria-label="Clear search"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Diet Filter Pills (Equal width on mobile so nothing wraps) -->
+        <div class="grid grid-cols-3 sm:flex items-center bg-white dark:bg-night-800 border border-zinc-300 dark:border-zinc-700/80 rounded-xl p-1 shrink-0 gap-1">
+          <button data-diet="all" class="diet-btn justify-center px-3 py-1.5 rounded-lg text-xs font-semibold bg-gold-500 text-night-950 transition whitespace-nowrap flex items-center gap-1">All</button>
+          <button data-diet="veg" class="diet-btn justify-center px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition whitespace-nowrap flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>Veg
+          </button>
+          <button data-diet="nonveg" class="diet-btn justify-center px-3 py-1.5 rounded-lg text-xs font-semibold text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition whitespace-nowrap flex items-center gap-1">
+            <span class="w-2 h-2 rounded-full bg-red-500 shrink-0"></span>Non-Veg
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrollable Category Navigation -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN MENU CONTAINER ==================== -->
+  <main class="max-w-3xl mx-auto px-4 pt-4">
+    <div id="menuContainer" class="space-y-8">
+      <!-- Populated dynamically by JS -->
+    </div>
+
+    <!-- Empty Search State -->
+    <div id="emptyState" class="hidden text-center py-14 px-4">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-white dark:bg-night-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-400 mb-3">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-zinc-800 dark:text-zinc-200">No items matched your search</h3>
+      <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">Try searching for Pizza, Burger, Sandwich, Roll, or Mojito.</p>
+      <button id="resetFiltersBtn" type="button" class="mt-4 px-4 py-2 rounded-xl bg-gold-500 text-night-950 font-bold text-xs hover:bg-gold-400 transition">
+        Show Full Menu
+      </button>
+    </div>
+  </main>
+
+  <!-- ==================== FLOATING BOTTOM CART BAR ==================== -->
+  <div id="floatingCartBar" class="fixed bottom-4 left-0 right-0 z-40 px-4 pointer-events-none translate-y-28 opacity-0 transition-all duration-300">
+    <div class="max-w-3xl mx-auto pointer-events-auto">
+      <button
+        id="openCartBtn"
+        type="button"
+        class="w-full bg-gradient-to-r from-gold-500 to-amber-400 hover:from-gold-400 hover:to-amber-300 text-night-950 rounded-2xl px-4 py-3.5 shadow-2xl shadow-gold-500/25 flex items-center justify-between active:scale-[0.99] transition"
+      >
+        <div class="flex items-center gap-3 text-left">
+          <div class="relative w-10 h-10 rounded-xl bg-night-950/15 flex items-center justify-center">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span id="cartCountBadge" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-night-950 text-gold-400 text-[11px] font-extrabold flex items-center justify-center">
+              0
+            </span>
+          </div>
+          <div>
+            <p id="cartBarSummary" class="text-xs font-bold uppercase tracking-wide opacity-80">0 Items Added</p>
+            <p id="cartBarTotal" class="text-base font-extrabold leading-tight">₹0</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 font-extrabold text-sm bg-night-950 text-gold-400 px-3.5 py-2 rounded-xl shrink-0 whitespace-nowrap">
+          <span>View Cart</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== CART & WHATSAPP ORDER MODAL ==================== -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden" aria-modal="true" role="dialog">
+    <!-- Dark Backdrop -->
+    <div id="cartBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm opacity-0 transition-opacity duration-250"></div>
+
+    <!-- Bottom Sheet / Centered Modal Panel -->
+    <div class="relative z-10 flex items-end sm:items-center justify-center min-h-full sm:p-4 pointer-events-none">
+      <div
+        id="cartPanel"
+        class="pointer-events-auto w-full sm:max-w-lg bg-white dark:bg-night-900 border-t sm:border border-zinc-200 dark:border-zinc-700/80 rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[92vh] flex flex-col translate-y-full sm:translate-y-8 sm:opacity-0 transition-all duration-300"
+      >
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between px-5 py-4 border-b border-zinc-200 dark:border-zinc-800 shrink-0">
+          <div>
+            <h2 class="text-lg font-extrabold text-zinc-900 dark:text-white flex items-center gap-2">
+              Your Order Cart
+              <span id="modalItemCount" class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-500/15 dark:bg-gold-500/20 text-amber-700 dark:text-gold-400">0</span>
+            </h2>
+            <p class="text-xs text-zinc-500 dark:text-zinc-400">Free Home Delivery • 7:00 PM – 5:00 AM</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button
+              id="clearCartBtn"
+              type="button"
+              class="text-xs font-semibold text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 px-2.5 py-1.5 rounded-lg hover:bg-red-500/10 transition"
+            >
+              Clear
+            </button>
+            <button
+              id="closeCartBtn"
+              type="button"
+              class="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-200 dark:bg-night-800 dark:hover:bg-night-700 text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white flex items-center justify-center transition"
+              aria-label="Close cart"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Scrollable Modal Content -->
+        <div class="overflow-y-auto px-5 py-4 space-y-5 flex-1">
+          <!-- Cart Items List -->
+          <div id="cartItemsList" class="space-y-2.5">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <!-- Bill Summary -->
+          <div class="bg-zinc-50 dark:bg-night-800/80 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+              <span>Item Total</span>
+              <span id="billSubtotal" class="font-semibold text-zinc-800 dark:text-zinc-200">₹0</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
+              <span>Home Delivery Charges</span>
+              <span class="font-bold text-emerald-600 dark:text-emerald-400">FREE</span>
+            </div>
+            <div class="border-t border-zinc-200 dark:border-zinc-700/80 pt-2.5 mt-2 flex items-center justify-between">
+              <span class="text-sm font-bold text-zinc-900 dark:text-white">Grand Total</span>
+              <span id="billTotal" class="text-lg font-extrabold text-amber-700 dark:text-gold-400">₹0</span>
+            </div>
+          </div>
+
+          <!-- Manual Delivery Address Form -->
+          <form id="orderForm" class="space-y-3" novalidate>
+            <h3 class="text-xs font-bold uppercase tracking-wider text-amber-700 dark:text-gold-400 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              Enter Delivery Details
+            </h3>
+
+            <div>
+              <label for="customerName" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Your Name <span class="text-red-500 dark:text-red-400">*</span></label>
+              <input
+                id="customerName"
+                type="text"
+                required
+                placeholder="e.g., Rahul Sharma"
+                class="w-full bg-zinc-50 dark:bg-night-800 border border-zinc-300 dark:border-zinc-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 outline-none transition"
+              />
+            </div>
+
+            <div>
+              <label for="customerAddress" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Full Delivery Address <span class="text-red-500 dark:text-red-400">*</span></label>
+              <textarea
+                id="customerAddress"
+                rows="3"
+                required
+                placeholder="House/Flat No., Street, Colony, Nearby Landmark..."
+                class="w-full bg-zinc-50 dark:bg-night-800 border border-zinc-300 dark:border-zinc-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 outline-none transition resize-none"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="customerNote" class="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">Special Instructions <span class="text-zinc-400 dark:text-zinc-500">(Optional)</span></label>
+              <input
+                id="customerNote"
+                type="text"
+                placeholder="e.g., Extra spicy, less mayo, call on arrival"
+                class="w-full bg-zinc-50 dark:bg-night-800 border border-zinc-300 dark:border-zinc-700 focus:border-gold-500 rounded-xl px-3.5 py-2.5 text-sm text-zinc-900 dark:text-white placeholder-zinc-400 dark:placeholder-zinc-500 outline-none transition"
+              />
+            </div>
+
+            <!-- Inline Validation Error Box (No alert() used) -->
+            <div id="formError" class="hidden rounded-xl bg-red-50 dark:bg-red-500/15 border border-red-200 dark:border-red-500/40 px-3.5 py-2.5 text-xs text-red-700 dark:text-red-300 font-medium"></div>
+          </form>
+        </div>
+
+        <!-- Sticky Modal Footer: WhatsApp CTA -->
+        <div class="px-5 py-4 border-t border-zinc-200 dark:border-zinc-800 bg-white/95 dark:bg-night-900/95 rounded-b-3xl shrink-0 space-y-2">
+          <!-- Direct Fallback Link (shown if browser/preview blocks automatic popup) -->
+          <div id="whatsappFallbackBox" class="hidden rounded-xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-300 dark:border-emerald-500/40 px-3.5 py-2.5 text-center">
+            <a
+              id="whatsappFallbackLink"
+              href="#"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 underline"
+            >
+              Order ready! Tap here if WhatsApp didn't open →
+            </a>
+          </div>
+
+          <a
+            id="whatsappOrderBtn"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full bg-emerald-500 hover:bg-emerald-400 active:scale-[0.99] text-night-950 font-extrabold text-sm py-3.5 px-4 rounded-2xl shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <!-- WhatsApp Icon -->
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+              <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.87 11.87 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42zM12.07 21.8h-.01a9.88 9.88 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.86 9.86 0 0 1-1.52-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 6.99 2.9a9.82 9.82 0 0 1 2.9 7c0 5.45-4.44 9.87-9.89 9.87zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+            </svg>
+            <span>Open WhatsApp &amp; Review Order</span>
+          </a>
+
+          <p class="text-[11px] text-center text-zinc-500 dark:text-zinc-400">
+            Opens Grill Boss chat with your order pre-filled. Verify and press Send manually.
+          </p>
+
+          <button
+            id="copyOrderBtn"
+            type="button"
+            class="w-full bg-zinc-100 hover:bg-zinc-200 dark:bg-night-800 dark:hover:bg-night-700 text-zinc-700 dark:text-zinc-300 font-semibold text-xs py-2.5 px-4 rounded-xl transition"
+          >
+            Copy Order Message
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300">
+    <div id="toastMessage" class="bg-zinc-900 dark:bg-night-800 border border-gold-500/40 text-white text-xs font-semibold px-4 py-2.5 rounded-full shadow-xl">
+      Item added to cart
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * Grill Boss - Night Kitchen
+     * Complete single-file menu, cart state, and WhatsApp checkout logic.
+     */
+
+    // Extract the WhatsApp number directly from the top header phone link
+    const headerCallHref = document.getElementById('headerCallLink')?.getAttribute('href') || 'tel:+919644428886';
+    const WHATSAPP_NUMBER = headerCallHref.replace(/\D/g, '') || '919644428886';
+
+    // Category food imagery with graceful fallback handling in the renderer
+    const CATEGORY_IMAGES = {
+      pizza: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=400&q=80',
+      pizzaVeg: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=400&q=80',
+      sandwich: 'https://images.unsplash.com/photo-1528735602780-2552fd46c7af?auto=format&fit=crop&w=400&q=80',
+      burger: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&q=80',
+      burgerVeg: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&q=80',
+      twister: 'https://images.unsplash.com/photo-1626700051175-6818013e1d4f?auto=format&fit=crop&w=400&q=80',
+      roll: 'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?auto=format&fit=crop&w=400&q=80',
+      popcorn: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=400&q=80',
+      fries: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=400&q=80',
+      coldrink: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=400&q=80',
+      water: 'https://images.unsplash.com/photo-1548839140-29a749e1cf4d?auto=format&fit=crop&w=400&q=80',
+      greenMojito: 'https://images.unsplash.com/photo-1551538827-9c037cb4f32a?auto=format&fit=crop&w=400&q=80',
+      blueMojito: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=400&q=80',
+    };
+
+    // Complete Menu Data transcribed directly from the Grill Boss Night Kitchen menu
+    const MENU_CATEGORIES = [
+      {
+        id: 'pizza',
+        name: 'Pizza',
+        emoji: '🍕',
+        items: [
+          { id: 'p1', name: 'Chicken Cheese Pizza', price: 120, veg: false, img: CATEGORY_IMAGES.pizza },
+          { id: 'p2', name: 'Chicken Loaded Pizza', price: 170, veg: false, img: CATEGORY_IMAGES.pizza },
+          { id: 'p3', name: 'Grill Boss Pizza', price: 200, veg: false, img: CATEGORY_IMAGES.pizza },
+          { id: 'p4', name: 'Grill Boss Special Pizza', price: 250, veg: false, img: CATEGORY_IMAGES.pizza, special: true },
+          { id: 'p5', name: 'Veg Cheese Pizza', price: 110, veg: true, img: CATEGORY_IMAGES.pizzaVeg },
+          { id: 'p6', name: 'Cheese Corn Pizza', price: 120, veg: true, img: CATEGORY_IMAGES.pizzaVeg },
+          { id: 'p7', name: 'Paneer Pizza', price: 120, veg: true, img: CATEGORY_IMAGES.pizzaVeg },
+        ],
+      },
+      {
+        id: 'sandwich',
+        name: 'Sandwich',
+        emoji: '🥪',
+        items: [
+          { id: 's1', name: 'Chicken Cheese Sandwich', price: 120, veg: false, img: CATEGORY_IMAGES.sandwich },
+          { id: 's2', name: 'Grill Boss Special Sandwich', price: 170, veg: false, isNew: true, img: CATEGORY_IMAGES.sandwich },
+          { id: 's3', name: 'Masala Sandwich', price: 90, veg: true, img: CATEGORY_IMAGES.sandwich },
+          { id: 's4', name: 'Cheese Chatni Sandwich', price: 90, veg: true, img: CATEGORY_IMAGES.sandwich },
+          { id: 's5', name: 'Veg Cheese Sandwich', price: 90, veg: true, img: CATEGORY_IMAGES.sandwich },
+          { id: 's6', name: 'Paneer Cheese Sandwich', price: 100, veg: true, img: CATEGORY_IMAGES.sandwich },
+          { id: 's7', name: 'Corn Cheese Sandwich', price: 100, veg: true, img: CATEGORY_IMAGES.sandwich },
+          { id: 's8', name: 'Sev Cheese Chatni Sandwich', price: 100, veg: true, img: CATEGORY_IMAGES.sandwich },
+        ],
+      },
+      {
+        id: 'burger',
+        name: 'Burger',
+        emoji: '🍔',
+        items: [
+          { id: 'b1', name: 'Chicken Cheese Burger', price: 80, veg: false, img: CATEGORY_IMAGES.burger },
+          { id: 'b2', name: 'Chicken Cheese Loaded Burger', price: 120, veg: false, img: CATEGORY_IMAGES.burger },
+          { id: 'b3', name: 'Chicken Cheese Grill Burger', price: 90, veg: false, img: CATEGORY_IMAGES.burger },
+          { id: 'b4', name: 'Chicken Cheese Grill Loaded Burger', price: 120, veg: false, img: CATEGORY_IMAGES.burger },
+          { id: 'b5', name: 'Chicken Double Cheese Burger', price: 170, veg: false, img: CATEGORY_IMAGES.burger },
+          { id: 'b6', name: 'Grill Boss Special Burger', price: 200, veg: false, img: CATEGORY_IMAGES.burger, special: true },
+          { id: 'b7', name: 'Veg Cheese Tikki Burger', price: 80, veg: true, img: CATEGORY_IMAGES.burgerVeg },
+          { id: 'b8', name: 'Veg Cheese Double Tikki Burger', price: 120, veg: true, img: CATEGORY_IMAGES.burgerVeg },
+          { id: 'b9', name: 'Smoke Burger', price: 100, veg: false, img: CATEGORY_IMAGES.burger },
+        ],
+      },
+      {
+        id: 'twister',
+        name: 'Twister',
+        emoji: '🌯',
+        items: [
+          { id: 't1', name: 'Chicken Twister', price: 120, veg: false, img: CATEGORY_IMAGES.twister },
+          { id: 't2', name: 'Chicken Cheese Twister', price: 150, veg: false, img: CATEGORY_IMAGES.twister },
+          { id: 't3', name: 'Grill Boss Special Twister', price: 170, veg: false, isNew: true, img: CATEGORY_IMAGES.twister },
+        ],
+      },
+      {
+        id: 'chicken-roll',
+        name: 'Chicken Roll',
+        emoji: '🥙',
+        items: [
+          {
+            id: 'r1',
+            name: 'Chicken Roll',
+            veg: false,
+            img: CATEGORY_IMAGES.roll,
+            variants: [
+              { id: 'r1-120', label: 'Regular', price: 120 },
+              { id: 'r1-150', label: 'Large', price: 150 },
+            ],
+          },
+          { id: 'r2', name: 'Grill Boss Special Roll', price: 200, veg: false, img: CATEGORY_IMAGES.roll, special: true },
+        ],
+      },
+      {
+        id: 'popcorn',
+        name: 'Popcorn',
+        emoji: '🍗',
+        items: [
+          { id: 'pc1', name: 'Chicken Popcorn', price: 120, veg: false, img: CATEGORY_IMAGES.popcorn },
+          { id: 'pc2', name: 'Chicken Cheese Popcorn', price: 170, veg: false, img: CATEGORY_IMAGES.popcorn },
+        ],
+      },
+      {
+        id: 'fries',
+        name: 'French Fries',
+        emoji: '🍟',
+        items: [
+          { id: 'f1', name: 'Peri Peri French Fries', price: 80, veg: true, img: CATEGORY_IMAGES.fries },
+          { id: 'f2', name: 'Salted French Fries', price: 70, veg: true, img: CATEGORY_IMAGES.fries },
+          { id: 'f3', name: 'Cheese French Fries', price: 120, veg: true, img: CATEGORY_IMAGES.fries },
+        ],
+      },
+      {
+        id: 'drinks',
+        name: 'Drinks',
+        emoji: '🥤',
+        items: [
+          {
+            id: 'd1',
+            name: 'Coldrinks',
+            veg: true,
+            img: CATEGORY_IMAGES.coldrink,
+            variants: [
+              { id: 'd1-10', label: 'Small', price: 10 },
+              { id: 'd1-20', label: 'Regular', price: 20 },
+            ],
+          },
+          {
+            id: 'd2',
+            name: 'Water Bottle',
+            veg: true,
+            img: CATEGORY_IMAGES.water,
+            variants: [
+              { id: 'd2-10', label: 'Small', price: 10 },
+              { id: 'd2-20', label: 'Large', price: 20 },
+            ],
+          },
+          { id: 'd3', name: 'Green Mojito', price: 70, veg: true, img: CATEGORY_IMAGES.greenMojito },
+          { id: 'd4', name: 'Blue Mojito', price: 70, veg: true, img: CATEGORY_IMAGES.blueMojito },
+        ],
+      },
+    ];
+
+    // Application State
+    const state = {
+      activeCategory: 'all',
+      dietFilter: 'all', // 'all' | 'veg' | 'nonveg'
+      searchQuery: '',
+      // Selected variant per multi-price item (defaults to first variant)
+      selectedVariants: {},
+      // Cart dictionary: { [cartKey]: { key, name, variantLabel, price, veg, qty } }
+      cart: {},
+    };
+
+    // Initialize default selected variants
+    MENU_CATEGORIES.forEach((cat) => {
+      cat.items.forEach((item) => {
+        if (item.variants && item.variants.length > 0) {
+          state.selectedVariants[item.id] = item.variants[0].id;
+        }
+      });
+    });
+
+    // DOM Elements
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const sunIcon = document.getElementById('sunIcon');
+    const moonIcon = document.getElementById('moonIcon');
+    const categoryTabsEl = document.getElementById('categoryTabs');
+    const menuContainerEl = document.getElementById('menuContainer');
+    const emptyStateEl = document.getElementById('emptyState');
+    const searchInputEl = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+
+    const floatingCartBar = document.getElementById('floatingCartBar');
+    const openCartBtn = document.getElementById('openCartBtn');
+    const cartCountBadge = document.getElementById('cartCountBadge');
+    const cartBarSummary = document.getElementById('cartBarSummary');
+    const cartBarTotal = document.getElementById('cartBarTotal');
+
+    const cartModal = document.getElementById('cartModal');
+    const cartBackdrop = document.getElementById('cartBackdrop');
+    const cartPanel = document.getElementById('cartPanel');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+    const clearCartBtn = document.getElementById('clearCartBtn');
+    const modalItemCount = document.getElementById('modalItemCount');
+    const cartItemsList = document.getElementById('cartItemsList');
+    const billSubtotal = document.getElementById('billSubtotal');
+    const billTotal = document.getElementById('billTotal');
+
+    const customerNameEl = document.getElementById('customerName');
+    const customerAddressEl = document.getElementById('customerAddress');
+    const customerNoteEl = document.getElementById('customerNote');
+    const formErrorEl = document.getElementById('formError');
+    const whatsappOrderBtn = document.getElementById('whatsappOrderBtn');
+    const whatsappFallbackBox = document.getElementById('whatsappFallbackBox');
+    const whatsappFallbackLink = document.getElementById('whatsappFallbackLink');
+    const copyOrderBtn = document.getElementById('copyOrderBtn');
+
+    const toastEl = document.getElementById('toast');
+    const toastMessageEl = document.getElementById('toastMessage');
+    let toastTimer = null;
+
+    /**
+     * Apply and persist light/dark theme mode.
+     */
+    function applyTheme(theme) {
+      const isDark = theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      sunIcon.classList.toggle('hidden', !isDark);
+      moonIcon.classList.toggle('hidden', isDark);
+      try {
+        localStorage.setItem('grillboss_theme_pref', theme);
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function initTheme() {
+      let savedTheme = 'light';
+      try {
+        savedTheme = localStorage.getItem('grillboss_theme_pref') || 'light';
+      } catch (e) {
+        savedTheme = 'light';
+      }
+      applyTheme(savedTheme);
+    }
+
+    /**
+     * Show a brief non-blocking toast message.
+     */
+    function showToast(message) {
+      toastMessageEl.textContent = message;
+      toastEl.classList.remove('opacity-0', '-translate-y-4');
+      toastEl.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('opacity-0', '-translate-y-4');
+        toastEl.classList.remove('opacity-100', 'translate-y-0');
+      }, 2000);
+    }
+
+    /**
+     * Return Indian standard Veg (green) or Non-Veg (red) square indicator HTML.
+     */
+    function getDietIndicatorHTML(isVeg) {
+      if (isVeg) {
+        return `
+          <span title="Vegetarian" class="inline-flex items-center justify-center w-4 h-4 rounded-[4px] border border-emerald-500 shrink-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          </span>
+        `;
+      }
+      return `
+        <span title="Non-Vegetarian" class="inline-flex items-center justify-center w-4 h-4 rounded-[4px] border border-red-500 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-red-500"></span>
+        </span>
+      `;
+    }
+
+    /**
+     * Render horizontal category filter pills.
+     */
+    function renderCategoryTabs() {
+      const tabs = [{ id: 'all', name: 'All Menu', emoji: '🍽️' }, ...MENU_CATEGORIES];
+
+      categoryTabsEl.innerHTML = tabs
+        .map((tab) => {
+          const isActive = state.activeCategory === tab.id;
+          return `
+            <button
+              type="button"
+              data-category="${tab.id}"
+              class="category-tab shrink-0 px-3.5 py-2 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 ${
+                isActive
+                  ? 'bg-gold-500 text-night-950 border-gold-400 shadow-md shadow-gold-500/20'
+                  : 'bg-white dark:bg-night-800 text-zinc-700 dark:text-zinc-300 border-zinc-200 dark:border-zinc-700/80 hover:border-zinc-400 dark:hover:border-zinc-500 hover:text-zinc-900 dark:hover:text-white'
+              }"
+            >
+              <span>${tab.emoji}</span>
+              <span>${tab.name}</span>
+            </button>
+          `;
+        })
+        .join('');
+    }
+
+    /**
+     * Get the active cart key, price, and label for a menu item (handling variants if any).
+     */
+    function resolveItemSelection(item) {
+      if (item.variants && item.variants.length > 0) {
+        const selectedId = state.selectedVariants[item.id] || item.variants[0].id;
+        const variant = item.variants.find((v) => v.id === selectedId) || item.variants[0];
+        return {
+          key: variant.id,
+          price: variant.price,
+          variantLabel: variant.label,
+        };
+      }
+      return {
+        key: item.id,
+        price: item.price,
+        variantLabel: '',
+      };
+    }
+
+    /**
+     * Render filtered menu categories and item cards.
+     */
+    function renderMenu() {
+      const query = state.searchQuery.trim().toLowerCase();
+      let totalVisibleItems = 0;
+
+      const html = MENU_CATEGORIES.map((category) => {
+        // Category filter
+        if (state.activeCategory !== 'all' && state.activeCategory !== category.id) {
+          return '';
+        }
+
+        // Filter items by search query and diet filter
+        const filteredItems = category.items.filter((item) => {
+          const matchesSearch =
+            !query ||
+            item.name.toLowerCase().includes(query) ||
+            category.name.toLowerCase().includes(query);
+
+          const matchesDiet =
+            state.dietFilter === 'all' ||
+            (state.dietFilter === 'veg' && item.veg) ||
+            (state.dietFilter === 'nonveg' && !item.veg);
+
+          return matchesSearch && matchesDiet;
+        });
+
+        if (filteredItems.length === 0) return '';
+        totalVisibleItems += filteredItems.length;
+
+        const cardsHtml = filteredItems
+          .map((item) => {
+            const selection = resolveItemSelection(item);
+            const cartEntry = state.cart[selection.key];
+            const qty = cartEntry ? cartEntry.qty : 0;
+
+            // Variant pills for items with two prices (e.g., Chicken Roll ₹120 | ₹150)
+            let variantHtml = '';
+            if (item.variants) {
+              variantHtml = `
+                <div class="flex flex-wrap items-center gap-1.5 mt-2">
+                  ${item.variants
+                    .map((v) => {
+                      const active = selection.key === v.id;
+                      return `
+                        <button
+                          type="button"
+                          data-action="select-variant"
+                          data-item-id="${item.id}"
+                          data-variant-id="${v.id}"
+                          class="px-2.5 py-1 rounded-lg text-[11px] font-bold border transition ${
+                            active
+                              ? 'bg-amber-500/15 dark:bg-gold-500/20 text-amber-800 dark:text-gold-400 border-amber-500 dark:border-gold-500'
+                              : 'bg-zinc-50 dark:bg-night-900 text-zinc-600 dark:text-zinc-400 border-zinc-300 dark:border-zinc-700 hover:text-zinc-900 dark:hover:text-zinc-200'
+                          }"
+                        >
+                          ${v.label} • ₹${v.price}
+                        </button>
+                      `;
+                    })
+                    .join('')}
+                </div>
+              `;
+            }
+
+            // Action button: ADD or Quantity Stepper
+            const actionHtml =
+              qty === 0
+                ? `
+                  <button
+                    type="button"
+                    data-action="add"
+                    data-item-id="${item.id}"
+                    class="w-full py-2 px-3 rounded-xl bg-amber-50 dark:bg-night-900 hover:bg-gold-500 dark:hover:bg-gold-500 text-amber-800 dark:text-gold-400 hover:text-night-950 dark:hover:text-night-950 border border-amber-500/60 dark:border-gold-500/60 font-extrabold text-xs tracking-wide transition active:scale-95"
+                  >
+                    + ADD
+                  </button>
+                `
+                : `
+                  <div class="flex items-center justify-between bg-gold-500 text-night-950 rounded-xl p-0.5 font-extrabold text-xs shadow-md shadow-gold-500/20">
+                    <button
+                      type="button"
+                      data-action="dec"
+                      data-cart-key="${selection.key}"
+                      class="w-7 h-7 rounded-lg hover:bg-black/15 flex items-center justify-center text-base leading-none"
+                      aria-label="Decrease quantity"
+                    >−</button>
+                    <span class="px-1 text-sm">${qty}</span>
+                    <button
+                      type="button"
+                      data-action="inc"
+                      data-cart-key="${selection.key}"
+                      class="w-7 h-7 rounded-lg hover:bg-black/15 flex items-center justify-center text-base leading-none"
+                      aria-label="Increase quantity"
+                    >+</button>
+                  </div>
+                `;
+
+            return `
+              <article class="bg-white dark:bg-night-800/75 hover:bg-amber-50/40 dark:hover:bg-night-800 border border-zinc-200 dark:border-zinc-800/90 rounded-2xl p-3 flex items-center justify-between gap-3 shadow-sm dark:shadow-none transition">
+                <!-- Left Details -->
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    ${getDietIndicatorHTML(item.veg)}
+                    ${
+                      item.isNew
+                        ? '<span class="px-1.5 py-0.5 rounded-md bg-brandRed text-white text-[10px] font-extrabold tracking-wider uppercase">NEW</span>'
+                        : ''
+                    }
+                    ${
+                      item.special
+                        ? '<span class="px-1.5 py-0.5 rounded-md bg-amber-500/15 dark:bg-gold-500/20 text-amber-800 dark:text-gold-400 border border-amber-500/30 dark:border-gold-500/30 text-[10px] font-bold uppercase">Chef Special</span>'
+                        : ''
+                    }
+                  </div>
+
+                  <h3 class="text-sm sm:text-base font-bold text-zinc-900 dark:text-zinc-100 mt-1.5 leading-snug">
+                    ${item.name}
+                  </h3>
+
+                  <p class="text-sm font-extrabold text-amber-700 dark:text-gold-400 mt-1">
+                    ₹${selection.price}<span class="text-xs font-medium text-zinc-500 dark:text-zinc-400">/-</span>
+                  </p>
+
+                  ${variantHtml}
+                </div>
+
+                <!-- Right Thumbnail & Add Button -->
+                <div class="w-24 shrink-0 flex flex-col items-center gap-2">
+                  <div class="w-24 h-20 rounded-xl overflow-hidden bg-zinc-100 dark:bg-night-900 border border-zinc-200 dark:border-zinc-700/60">
+                    <img
+                      src="${item.img}"
+                      onerror="this.onerror=null;this.src='https://placehold.co/240x200/1c1c22/f5b82e?text=${encodeURIComponent(category.name)}';"
+                      alt="${item.name}"
+                      loading="lazy"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div class="w-full">
+                    ${actionHtml}
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        return `
+          <section id="cat-${category.id}" class="scroll-mt-36">
+            <!-- Ornate Category Header inspired by the printed menu -->
+            <div class="flex items-center gap-3 mb-3">
+              <div class="inline-flex items-center gap-2 bg-gradient-to-r from-gold-500 to-amber-300 text-night-950 px-3.5 py-1 rounded-xl shadow-sm">
+                <span class="text-sm">${category.emoji}</span>
+                <h2 class="font-display text-lg font-bold tracking-wider uppercase leading-none">
+                  ${category.name}
+                </h2>
+              </div>
+              <div class="h-px flex-1 bg-gradient-to-r from-gold-500/50 to-transparent"></div>
+              <span class="text-xs font-semibold text-zinc-500">${filteredItems.length} items</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${cardsHtml}
+            </div>
+          </section>
+        `;
+      }).join('');
+
+      menuContainerEl.innerHTML = html;
+
+      // Toggle empty state
+      if (totalVisibleItems === 0) {
+        emptyStateEl.classList.remove('hidden');
+      } else {
+        emptyStateEl.classList.add('hidden');
+      }
+    }
+
+    /**
+     * Find an item object across all categories by its ID.
+     */
+    function findMenuItemById(itemId) {
+      for (const cat of MENU_CATEGORIES) {
+        const found = cat.items.find((i) => i.id === itemId);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    /**
+     * Add item to cart using its currently selected variant (if applicable).
+     */
+    function addToCart(itemId) {
+      const item = findMenuItemById(itemId);
+      if (!item) return;
+
+      const selection = resolveItemSelection(item);
+      if (state.cart[selection.key]) {
+        state.cart[selection.key].qty += 1;
+      } else {
+        state.cart[selection.key] = {
+          key: selection.key,
+          name: item.name,
+          variantLabel: selection.variantLabel,
+          price: selection.price,
+          veg: item.veg,
+          qty: 1,
+        };
+      }
+
+      saveCartToStorage();
+      updateCartUI();
+      renderMenu();
+      showToast(`Added ${item.name}`);
+    }
+
+    /**
+     * Update quantity of an existing cart item by delta (+1 or -1).
+     */
+    function updateCartQty(cartKey, delta) {
+      const entry = state.cart[cartKey];
+      if (!entry) return;
+
+      entry.qty += delta;
+      if (entry.qty <= 0) {
+        delete state.cart[cartKey];
+      }
+
+      saveCartToStorage();
+      updateCartUI();
+      renderMenu();
+
+      // Close modal automatically if cart becomes empty while viewing cart
+      if (Object.keys(state.cart).length === 0 && !cartModal.classList.contains('hidden')) {
+        closeCartModal();
+      }
+    }
+
+    /**
+     * Compute cart totals.
+     */
+    function getCartTotals() {
+      const items = Object.values(state.cart);
+      const totalItems = items.reduce((sum, i) => sum + i.qty, 0);
+      const totalPrice = items.reduce((sum, i) => sum + i.price * i.qty, 0);
+      return { items, totalItems, totalPrice };
+    }
+
+    /**
+     * Update floating cart bar and modal cart list.
+     */
+    function updateCartUI() {
+      const { items, totalItems, totalPrice } = getCartTotals();
+
+      // Floating Bar visibility
+      if (totalItems > 0) {
+        floatingCartBar.classList.remove('translate-y-28', 'opacity-0');
+        floatingCartBar.classList.add('translate-y-0', 'opacity-100');
+      } else {
+        floatingCartBar.classList.add('translate-y-28', 'opacity-0');
+        floatingCartBar.classList.remove('translate-y-0', 'opacity-100');
+      }
+
+      cartCountBadge.textContent = totalItems;
+      cartBarSummary.textContent = `${totalItems} ${totalItems === 1 ? 'Item' : 'Items'} Added`;
+      cartBarTotal.textContent = `₹${totalPrice}`;
+
+      modalItemCount.textContent = totalItems;
+      billSubtotal.textContent = `₹${totalPrice}`;
+      billTotal.textContent = `₹${totalPrice}`;
+
+      // Render Cart Items inside Modal
+      if (items.length === 0) {
+        cartItemsList.innerHTML = `
+          <div class="text-center py-8 text-zinc-500 dark:text-zinc-400 text-sm">
+            Your cart is empty. Add items from the menu to order.
+          </div>
+        `;
+      } else {
+        cartItemsList.innerHTML = items
+          .map(
+            (item) => `
+            <div class="flex items-center justify-between gap-3 bg-zinc-50 dark:bg-night-800/70 border border-zinc-200 dark:border-zinc-800 rounded-2xl p-3">
+              <div class="flex items-start gap-2.5 min-w-0">
+                <div class="mt-0.5">${getDietIndicatorHTML(item.veg)}</div>
+                <div class="min-w-0">
+                  <p class="text-sm font-bold text-zinc-900 dark:text-zinc-100 leading-snug">
+                    ${item.name}
+                    ${
+                      item.variantLabel
+                        ? `<span class="text-xs font-semibold text-amber-700 dark:text-gold-400">(${item.variantLabel})</span>`
+                        : ''
+                    }
+                  </p>
+                  <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">₹${item.price} × ${item.qty} = <span class="text-zinc-900 dark:text-zinc-200 font-bold">₹${item.price * item.qty}</span></p>
+                </div>
+              </div>
+
+              <div class="flex items-center bg-white dark:bg-night-900 border border-zinc-300 dark:border-zinc-700 rounded-xl p-0.5 shrink-0">
+                <button
+                  type="button"
+                  data-modal-action="dec"
+                  data-cart-key="${item.key}"
+                  class="w-7 h-7 rounded-lg hover:bg-zinc-100 dark:hover:bg-night-700 text-amber-700 dark:text-gold-400 font-bold flex items-center justify-center"
+                  aria-label="Decrease quantity"
+                >−</button>
+                <span class="w-7 text-center text-xs font-extrabold text-zinc-900 dark:text-white">${item.qty}</span>
+                <button
+                  type="button"
+                  data-modal-action="inc"
+                  data-cart-key="${item.key}"
+                  class="w-7 h-7 rounded-lg hover:bg-zinc-100 dark:hover:bg-night-700 text-amber-700 dark:text-gold-400 font-bold flex items-center justify-center"
+                  aria-label="Increase quantity"
+                >+</button>
+              </div>
+            </div>
+          `
+          )
+          .join('');
+      }
+    }
+
+    /**
+     * Open Cart Modal with smooth animation.
+     */
+    function openCartModal() {
+      formErrorEl.classList.add('hidden');
+      whatsappFallbackBox.classList.add('hidden');
+      cartModal.classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+
+      requestAnimationFrame(() => {
+        cartBackdrop.classList.remove('opacity-0');
+        cartBackdrop.classList.add('opacity-100');
+        cartPanel.classList.remove('translate-y-full', 'sm:translate-y-8', 'sm:opacity-0');
+        cartPanel.classList.add('translate-y-0', 'sm:opacity-100');
+      });
+    }
+
+    /**
+     * Close Cart Modal.
+     */
+    function closeCartModal() {
+      cartBackdrop.classList.add('opacity-0');
+      cartBackdrop.classList.remove('opacity-100');
+      cartPanel.classList.add('translate-y-full', 'sm:translate-y-8', 'sm:opacity-0');
+      cartPanel.classList.remove('translate-y-0', 'sm:opacity-100');
+
+      setTimeout(() => {
+        cartModal.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }, 260);
+    }
+
+    /**
+     * Build formatted WhatsApp order text & validate user inputs.
+     */
+    function buildOrderMessage() {
+      const { items, totalPrice } = getCartTotals();
+      if (items.length === 0) {
+        showFormError('Please add at least one item to your cart before ordering.');
+        return null;
+      }
+
+      const name = customerNameEl.value.trim();
+      const address = customerAddressEl.value.trim();
+      const note = customerNoteEl.value.trim();
+
+      if (!name) {
+        showFormError('Please enter your name.');
+        customerNameEl.focus();
+        return null;
+      }
+
+      if (!address) {
+        showFormError('Please enter your full delivery address.');
+        customerAddressEl.focus();
+        return null;
+      }
+
+      formErrorEl.classList.add('hidden');
+
+      // Save customer details for convenience on next visit
+      try {
+        localStorage.setItem('grillboss_customer', JSON.stringify({ name, address }));
+      } catch (e) {
+        // Ignore storage errors in private mode
+      }
+
+      const itemLines = items
+        .map((item, idx) => {
+          const variantText = item.variantLabel ? ` (${item.variantLabel})` : '';
+          return `${idx + 1}. ${item.name}${variantText} × ${item.qty} = ₹${item.price * item.qty}`;
+        })
+        .join('\n');
+
+      let message = `🔥 *NEW ORDER — GRILL BOSS NIGHT KITCHEN* 🔥\n`;
+      message += `━━━━━━━━━━━━━━━━━━━━\n`;
+      message += `*Order Items:*\n${itemLines}\n`;
+      message += `━━━━━━━━━━━━━━━━━━━━\n`;
+      message += `🚚 *Delivery:* FREE\n`;
+      message += `💰 *Grand Total:* ₹${totalPrice}/-\n\n`;
+      message += `👤 *Name:* ${name}\n`;
+      message += `📍 *Delivery Address:*\n${address}`;
+      if (note) {
+        message += `\n📝 *Note:* ${note}`;
+      }
+
+      return message;
+    }
+
+    function showFormError(msg) {
+      formErrorEl.textContent = msg;
+      formErrorEl.classList.remove('hidden');
+      formErrorEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(msg);
+    }
+
+    /**
+     * Persist and restore cart using localStorage safely.
+     */
+    function saveCartToStorage() {
+      try {
+        localStorage.setItem('grillboss_cart', JSON.stringify(state.cart));
+      } catch (e) {
+        // Ignore storage errors
+      }
+    }
+
+    function loadSavedData() {
+      try {
+        const savedCart = localStorage.getItem('grillboss_cart');
+        if (savedCart) {
+          state.cart = JSON.parse(savedCart) || {};
+        }
+        const savedCustomer = localStorage.getItem('grillboss_customer');
+        if (savedCustomer) {
+          const { name, address } = JSON.parse(savedCustomer);
+          if (name) customerNameEl.value = name;
+          if (address) customerAddressEl.value = address;
+        }
+      } catch (e) {
+        state.cart = {};
+      }
+    }
+
+    // ==================== EVENT LISTENERS ====================
+
+    // Dark / Light Mode Toggle
+    themeToggleBtn.addEventListener('click', () => {
+      const isCurrentlyDark = document.documentElement.classList.contains('dark');
+      applyTheme(isCurrentlyDark ? 'light' : 'dark');
+    });
+
+    // Category Tabs Click
+    categoryTabsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.category-tab');
+      if (!btn) return;
+      state.activeCategory = btn.dataset.category;
+      renderCategoryTabs();
+      renderMenu();
+    });
+
+    // Diet Filter Click
+    document.querySelectorAll('.diet-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.dietFilter = btn.dataset.diet;
+        document.querySelectorAll('.diet-btn').forEach((b) => {
+          const active = b.dataset.diet === state.dietFilter;
+          b.className = `diet-btn justify-center px-3 py-1.5 rounded-lg text-xs font-semibold transition whitespace-nowrap flex items-center gap-1 ${
+            active
+              ? 'bg-gold-500 text-night-950'
+              : 'text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white'
+          }`;
+        });
+        renderMenu();
+      });
+    });
+
+    // Search Input
+    searchInputEl.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', !state.searchQuery);
+      renderMenu();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      searchInputEl.value = '';
+      state.searchQuery = '';
+      clearSearchBtn.classList.add('hidden');
+      renderMenu();
+    });
+
+    resetFiltersBtn.addEventListener('click', () => {
+      searchInputEl.value = '';
+      state.searchQuery = '';
+      state.activeCategory = 'all';
+      state.dietFilter = 'all';
+      clearSearchBtn.classList.add('hidden');
+      document.querySelector('.diet-btn[data-diet="all"]').click();
+      renderCategoryTabs();
+      renderMenu();
+    });
+
+    // Menu Card Interactions (Delegated)
+    menuContainerEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-action]');
+      if (!btn) return;
+
+      const action = btn.dataset.action;
+      if (action === 'select-variant') {
+        state.selectedVariants[btn.dataset.itemId] = btn.dataset.variantId;
+        renderMenu();
+      } else if (action === 'add') {
+        addToCart(btn.dataset.itemId);
+      } else if (action === 'inc') {
+        updateCartQty(btn.dataset.cartKey, 1);
+      } else if (action === 'dec') {
+        updateCartQty(btn.dataset.cartKey, -1);
+      }
+    });
+
+    // Modal Cart Item Controls (Delegated)
+    cartItemsList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-modal-action]');
+      if (!btn) return;
+      const action = btn.dataset.modalAction;
+      const key = btn.dataset.cartKey;
+      updateCartQty(key, action === 'inc' ? 1 : -1);
+    });
+
+    // Open & Close Cart Modal
+    openCartBtn.addEventListener('click', openCartModal);
+    closeCartBtn.addEventListener('click', closeCartModal);
+    cartBackdrop.addEventListener('click', closeCartModal);
+
+    // Clear Cart
+    clearCartBtn.addEventListener('click', () => {
+      state.cart = {};
+      saveCartToStorage();
+      updateCartUI();
+      renderMenu();
+      closeCartModal();
+      showToast('Cart cleared');
+    });
+
+    // Open Grill Boss Chat on WhatsApp with Pre-Filled Message (User reviews & taps Send manually)
+    whatsappOrderBtn.addEventListener('click', (e) => {
+      const message = buildOrderMessage();
+      if (!message) {
+        e.preventDefault();
+        return;
+      }
+
+      // Use api.whatsapp.com/send for maximum reliability across mobile devices & networks
+      const whatsappURL = `https://api.whatsapp.com/send?phone=${WHATSAPP_NUMBER}&text=${encodeURIComponent(message)}`;
+
+      // Set native link href so the browser opens WhatsApp directly without popup-blocker issues
+      whatsappOrderBtn.href = whatsappURL;
+      whatsappFallbackLink.href = whatsappURL;
+      whatsappFallbackBox.classList.remove('hidden');
+
+      showToast('Opening Grill Boss chat on WhatsApp...');
+    });
+
+    // Copy Order Text Fallback (using document.execCommand('copy') for iFrame compatibility)
+    copyOrderBtn.addEventListener('click', () => {
+      const message = buildOrderMessage();
+      if (!message) return;
+
+      const tempTextarea = document.createElement('textarea');
+      tempTextarea.value = message;
+      tempTextarea.style.position = 'fixed';
+      tempTextarea.style.opacity = '0';
+      document.body.appendChild(tempTextarea);
+      tempTextarea.select();
+
+      try {
+        document.execCommand('copy');
+        showToast('Order message copied! Paste it in WhatsApp.');
+      } catch (err) {
+        showFormError('Could not copy automatically. Please use the Send Order on WhatsApp button.');
+      } finally {
+        document.body.removeChild(tempTextarea);
+      }
+    });
+
+    // ==================== INITIALIZE APP ====================
+    initTheme();
+    loadSavedData();
+    renderCategoryTabs();
+    renderMenu();
+    updateCartUI();
+  </script>
+</body>
+</html>
